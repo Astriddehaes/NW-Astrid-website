@@ -1,11 +1,25 @@
+
 const buttons = document.querySelectorAll(".menu-button");
 
-buttons.forEach(button => {
+// Herstel de opgeslagen menustatus
+buttons.forEach((button, index) => {
+  const submenu = button.nextElementSibling;
+  const menuId = `menu-${index}`;
+  const isOpen = localStorage.getItem(menuId) === "open";
+
+  if (isOpen) {
+    submenu.classList.add("active");
+    button.textContent = button.textContent.replace("+", "–");
+  }
+
   button.addEventListener("click", () => {
-    const submenu = button.nextElementSibling;
     submenu.classList.toggle("active");
 
-    if (button.textContent.includes("+")) {
+    const open = submenu.classList.contains("active");
+
+    localStorage.setItem(menuId, open ? "open" : "closed");
+
+    if (open) {
       button.textContent = button.textContent.replace("+", "–");
     } else {
       button.textContent = button.textContent.replace("–", "+");
